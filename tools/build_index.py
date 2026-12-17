@@ -31,6 +31,16 @@ CURATED: dict[str, dict[str, str]] = {
         "title": "BLAKE3-Servil Performance Maps",
         "kind": "Benchmarks",
     },
+    "bench-sigs": {
+        "title": "Post-Quantum Signature Benchmarks",
+        "kind": "Benchmarks",
+        "extra_label": "Download PDF",
+        "extra_href": "/bench-sigs/bench-sigs-report.pdf",
+    },
+    "blincs-paper": {
+        "title": "BLINCS Specification & Proofs",
+        "kind": "Paper & Portal",
+    },
 }
 
 # Clean redirects for renamed GitHub Pages paths
