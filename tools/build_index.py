@@ -85,6 +85,17 @@ def fetch_pages_repos() -> list[dict[str, str]]:
     # Stable, pleasant sort: curated order first, then alphabetical
     order = {k: i for i, k in enumerate(CURATED)}
     sites.sort(key=lambda s: (order.get(s["name"], 999), s["name"].lower()))
+    sites.append({
+        "name": "codebase-lens",
+        "title": "SSF Codebase Lens",
+        "kind": "Observability",
+        "description": "Human-only codebase size, category, language, file-size distribution, and git history view across public SSF repositories (no CI gates or ratchets).",
+        "pages_url": f"https://{ORG}.github.io/codebase-lens/",
+        "repo_url": f"https://github.com/{ORG}/{SELF_REPO}",
+        "updated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d"),
+        "extra_label": "",
+        "extra_href": "",
+    })
     return sites
 
 

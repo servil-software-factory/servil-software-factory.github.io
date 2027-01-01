@@ -22,12 +22,14 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - name: Build GitHub Pages index
+      - name: Build GitHub Pages index and Codebase Lens
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          python3 -W error -I -B -m unittest discover -s tools -p 'test_*.py'
           python3 -BO tools/build_index.py
-          ls -la site/
+          python3 -BO tools/build_codebase_lens.py
+          ls -la site/ site/codebase-lens/
 
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
