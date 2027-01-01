@@ -24,8 +24,6 @@ PUBLIC_REPOS: tuple[tuple[str, str], ...] = (
     ("bench-hashes", "next"),
     ("git-bolt", "main"),
     ("blincs", "main"),
-    ("blincs-verified", "feat/verified-verifying-key"),
-    ("blake3-servil-c", "main"),
     ("cargo-causal", "main"),
     (".github", "main"),
     ("symmetric-cryptography-survey", "main"),
