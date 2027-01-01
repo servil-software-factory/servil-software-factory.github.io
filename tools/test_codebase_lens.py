@@ -95,6 +95,21 @@ class CodebaseLensTests(unittest.TestCase):
             self.assertNotIn("Demo <1>", html_out)
             self.assertIn('id="repo-demo-1"', html_out)
             self.assertIn('id="repo-demo-1-2"', html_out)
+            # Interactive drill-down data payload & clickable triggers are safely embedded.
+            self.assertIn('id="lens-data"', html_out)
+            self.assertIn('data-cat="Production"', html_out)
+            self.assertNotIn("</script><script>alert", html_out)
+            # Script-breaking characters in file paths/repo names are escaped in JSON payload.
+            rep_url = cl.scan_repo(
+                "</script>",
+                repo,
+                "HEAD",
+                history_points=0,
+                repo_url="https://github.com/servil-software-factory/demo",
+            )
+            html_xss = cl.render_html([rep_url])
+            self.assertIn("\\u003c/script\\u003e", html_xss)
+            self.assertIn(f"https://github.com/servil-software-factory/demo/blob/{rep_url.full_sha}/src/lib.rs", html_xss)
 
     def test_large_batch_cat_file_does_not_deadlock(self) -> None:
         # 2,000 distinct blobs (> 80 KiB of OIDs) would deadlock synchronous stdin.write before stdout.read.

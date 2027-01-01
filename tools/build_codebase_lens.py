@@ -41,7 +41,15 @@ def main() -> int:
                 ["git", "clone", "--quiet", "--single-branch", "--branch", branch, "--bare", url, str(dest)],
                 check=True,
             )
-            reports.append(cl.scan_repo(name, dest, f"refs/heads/{branch}", history_points=14))
+            reports.append(
+                cl.scan_repo(
+                    name,
+                    dest,
+                    f"refs/heads/{branch}",
+                    history_points=14,
+                    repo_url=f"https://github.com/{ORG}/{name}",
+                )
+            )
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(cl.render_html(reports), encoding="utf-8")
     print(f"build_codebase_lens: wrote {OUT} ({OUT.stat().st_size:,} bytes, {len(reports)} public repos)")
